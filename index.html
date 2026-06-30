@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Ilmu Bumi - IPS Kelas 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .layer-btn:hover .layer-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2 rounded-lg text-emerald-600 shadow-inner">
+                    <i class="fa-solid fa-earth-asia text-2xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">GeoSains Junior</h1>
+                    <p class="text-xs text-emerald-100">MPI Ilmu Bumi • IPS Kelas 7</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition bg-emerald-700 text-white shadow-md">
+                    <i class="fa-solid fa-house mr-1"></i> Beranda
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition text-emerald-100 hover:bg-emerald-700/50">
+                    <i class="fa-solid fa-book-open mr-1"></i> Materi
+                </button>
+                <button onclick="switchTab('simulasi')" id="btn-simulasi" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition text-emerald-100 hover:bg-emerald-700/50">
+                    <i class="fa-solid fa-circle-nodes mr-1"></i> Simulasi Bumi
+                </button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition text-emerald-100 hover:bg-emerald-700/50">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> Kuis Evaluasi
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-6xl">
+        
+        <!-- ================= TAB 1: BERANDA ================= -->
+        <section id="tab-beranda" class="tab-content block">
+            <div class="bg-white rounded-2xl p-6 md:p-10 shadow-lg border border-slate-100 mb-8 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/2 space-y-4">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Modul IPS Terpadu</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight">Jelajahi Rahasia Di Bawah Kaki Kita!</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Selamat datang di Media Pembelajaran Interaktif Ilmu Bumi. Di sini kamu akan mempelajari bagaimana planet bumi terbentuk, memahami lapisan-lapisannya, hingga kekuatan besar yang membentuk lanskap alam kita.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-3 rounded-xl transition shadow-md flex items-center gap-2">
+                            Mulai Belajar <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchTab('simulasi')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium px-6 py-3 rounded-xl transition border border-blue-200 flex items-center gap-2">
+                            Coba Simulasi <i class="fa-solid fa-mountain-sun"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Banner/Hero Vector SVG -->
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <svg viewBox="0 0 500 500" class="w-full max-w-[380px] drop-shadow-xl animate-pulse-slow">
+                        <!-- Space BG -->
+                        <defs>
+                            <radialGradient id="space-grad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </radialGradient>
+                            <linearGradient id="earth-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="100%" stop-color="#1d4ed8"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Space Circle -->
+                        <circle cx="250" cy="250" r="210" fill="url(#space-grad)" />
+                        <!-- Earth Outline Glow -->
+                        <circle cx="250" cy="250" r="140" fill="none" stroke="#60a5fa" stroke-width="6" opacity="0.4"/>
+                        <!-- Planet Earth -->
+                        <circle cx="250" cy="250" r="130" fill="url(#earth-grad)"/>
+                        <!-- Landmasses SVG -->
+                        <path d="M160,200 Q180,180 210,190 T250,220 T220,280 T170,260 Z" fill="#22c55e" opacity="0.9"/>
+                        <path d="M280,180 Q320,160 350,190 T370,250 T310,290 T270,240 Z" fill="#22c55e" opacity="0.9"/>
+                        <path d="M210,320 Q240,300 270,320 T280,360 T220,370 Z" fill="#22c55e" opacity="0.9"/>
+                        <!-- Atmosphere Cloud -->
+                        <path d="M150,180 Q190,150 250,160 T350,200" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.3"/>
+                        <path d="M200,300 Q260,280 320,310" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.3"/>
+                        <!-- Satelite or Rocket -->
+                        <g transform="translate(360, 120) rotate(45)">
+                            <rect x="-10" y="-20" width="20" height="40" rx="10" fill="#e2e8f0" />
+                            <polygon points="-15,10 15,10 0,30" fill="#f97316"/>
+                            <circle cx="0" cy="-5" r="4" fill="#38bdf8"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Kompetensi Inti & Tujuan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow border border-slate-100 flex gap-4 items-start">
+                    <div class="bg-amber-100 text-amber-700 p-3 rounded-lg"><i class="fa-solid fa-bullseye text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Tujuan Belajar</h3>
+                        <p class="text-sm text-slate-600">Peserta didik mampu memahami karakteristik lapisan bumi dan dinamika perubahan litosfer secara menyeluruh.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow border border-slate-100 flex gap-4 items-start">
+                    <div class="bg-indigo-100 text-indigo-700 p-3 rounded-lg"><i class="fa-solid fa-compass-drafting text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Peta Konsep</h3>
+                        <p class="text-sm text-slate-600">Mempelajari struktur internal bumi (kerak, mantel, inti) serta pengaruh tenaga endogen dan eksogen.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow border border-slate-100 flex gap-4 items-start">
+                    <div class="bg-rose-100 text-rose-700 p-3 rounded-lg"><i class="fa-solid fa-gamepad text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Kuis Evaluasi</h3>
+                        <p class="text-sm text-slate-600">Uji pemahamanmu setelah mempelajari materi dengan fitur kuis interaktif ber-skor instan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: MATERI ================= -->
+        <section id="tab-materi" class="tab-content hidden">
+            <!-- Sidebar & Content Layout -->
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Navigasi Materi -->
+                <div class="w-full lg:w-1/4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 sticky top-24 h-fit z-10 bg-slate-50">
+                    <button onclick="showMateri('lapisan')" id="materi-btn-lapisan" class="materi-tab-btn flex-1 lg:flex-initial text-left px-4 py-3 rounded-xl font-semibold text-sm transition bg-white border border-emerald-500 text-emerald-800 shadow">
+                        <i class="fa-solid fa-layer-group mr-2"></i> Lapisan Bumi
+                    </button>
+                    <button onclick="showMateri('tenaga')" id="materi-btn-tenaga" class="materi-tab-btn flex-1 lg:flex-initial text-left px-4 py-3 rounded-xl font-semibold text-sm transition bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">
+                        <i class="fa-solid fa-volcano mr-2"></i> Tenaga Pembentuk Bumi
+                    </button>
+                    <button onclick="showMateri('batuan')" id="materi-btn-batuan" class="materi-tab-btn flex-1 lg:flex-initial text-left px-4 py-3 rounded-xl font-semibold text-sm transition bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">
+                        <i class="fa-solid fa-gem mr-2"></i> Jenis Batuan
+                    </button>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="w-full lg:w-3/4 space-y-6">
+                    
+                    <!-- MATERI 1: LAPISAN BUMI -->
+                    <div id="materi-content-lapisan" class="materi-section block bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100 space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-800 border-b pb-3 flex items-center gap-3">
+                            <span class="p-2 bg-emerald-100 text-emerald-800 rounded-lg"><i class="fa-solid fa-layer-group"></i></span>
+                            Struktur Lapisan Bumi
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Bumi kita tidak padat merata di seluruh bagiannya, melainkan terdiri dari lapisan-lapisan konsentris yang memiliki ketebalan, suhu, dan material penyusun yang berbeda-beda. Secara garis besar, lapisan bumi terbagi menjadi tiga bagian utama:
+                        </p>
+                        
+                        <!-- Visual Card Lapisan -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                            <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition bg-gradient-to-br from-amber-50 to-white">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded">Terluar</span>
+                                <h4 class="font-bold text-lg text-slate-800 mt-2 mb-1">Kerak Bumi (Crust)</h4>
+                                <p class="text-xs text-slate-500 mb-3">Ketebalan: 5 - 70 km</p>
+                                <p class="text-sm text-slate-600">Lapisan terluar tempat mahluk hidup tinggal. Terdiri dari Kerak Samudra (silisium-magnesium) dan Kerak Benua (silisium-aluminium).</p>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition bg-gradient-to-br from-orange-50 to-white">
+                                <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2 py-1 rounded">Tengah</span>
+                                <h4 class="font-bold text-lg text-slate-800 mt-2 mb-1">Selubung/Mantel Bumi</h4>
+                                <p class="text-xs text-slate-500 mb-3">Ketebalan: ~2.900 km</p>
+                                <p class="text-sm text-slate-600">Lapisan batuan semi-cair kental bersuhu tinggi (hingga 3.000°C). Menyusun hampir 80% total volume bumi.</p>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-5 hover:shadow-md transition bg-gradient-to-br from-rose-50 to-white">
+                                <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2 py-1 rounded">Terdalam</span>
+                                <h4 class="font-bold text-lg text-slate-800 mt-2 mb-1">Inti Bumi (Core)</h4>
+                                <p class="text-xs text-slate-500 mb-3">Ketebalan: ~3.400 km radius</p>
+                                <p class="text-sm text-slate-600">Terdiri atas Inti Luar yang cair (besi & nikel panas) dan Inti Dalam yang padat akibat tekanan sangat masif.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 flex gap-3 items-start">
+                            <i class="fa-solid fa-lightbulb text-emerald-600 text-xl mt-1"></i>
+                            <div>
+                                <h5 class="font-semibold text-emerald-800">Tahukah Kamu?</h5>
+                                <p class="text-sm text-emerald-700">Suhu di pusat inti dalam bumi diperkirakan mencapai 5.400°C, hampir setara dengan suhu permukaan matahari!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MATERI 2: TENAGA PEMBENTUK -->
+                    <div id="materi-content-tenaga" class="materi-section hidden bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100 space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-800 border-b pb-3 flex items-center gap-3">
+                            <span class="p-2 bg-amber-100 text-amber-800 rounded-lg"><i class="fa-solid fa-volcano"></i></span>
+                            Tenaga Pembentuk Muka Bumi (Geomorfologi)
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Muka bumi kita memiliki relief yang tidak rata (bergunung, berlembah, berbukit). Relief ini terbentuk akibat kombinasi dua tenaga besar, yaitu **Tenaga Endogen** dan **Tenaga Eksogen**.
+                        </p>
+
+                        <!-- Perbandingan Tenaga -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="p-5 rounded-xl border border-slate-100 bg-red-50/50 space-y-3">
+                                <h4 class="font-bold text-red-800 text-lg border-b border-red-200 pb-2">1. Tenaga Endogen (Konstruktif)</h4>
+                                <p class="text-sm text-slate-600">Tenaga yang berasal dari <strong>dalam bumi</strong>. Sifatnya membangun bentuk relief permukaan bumi yang baru.</p>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-red-500"></i> <strong>Tektonisme:</strong> Pergeseran lempeng bumi (Lipatan & Patahan).</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-red-500"></i> <strong>Vulkanisme:</strong> Aktivitas keluarnya magma dari perut bumi.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-red-500"></i> <strong>Seisme:</strong> Getaran bumi berupa gempa tektonik/vulkanik.</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl border border-slate-100 bg-blue-50/50 space-y-3">
+                                <h4 class="font-bold text-blue-800 text-lg border-b border-blue-200 pb-2">2. Tenaga Eksogen (Destruktif)</h4>
+                                <p class="text-sm text-slate-600">Tenaga pembentuk bumi yang berasal dari <strong>luar permukaan bumi</strong> (atmosfer, air, mahluk hidup). Sifatnya merombak relief yang ada.</p>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-blue-500"></i> <strong>Pelapukan:</strong> Hancurnya batuan fisik, kimiawi, maupun biologi.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-blue-500"></i> <strong>Erosi:</strong> Pengikisan tanah/batuan oleh air, angin, atau gletser.</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-chevron-right text-blue-500"></i> <strong>Sedimentasi:</strong> Pengendapan material hasil erosi di tempat baru.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MATERI 3: BATUAN -->
+                    <div id="materi-content-batuan" class="materi-section hidden bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100 space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-800 border-b pb-3 flex items-center gap-3">
+                            <span class="p-2 bg-indigo-100 text-indigo-800 rounded-lg"><i class="fa-solid fa-gem"></i></span>
+                            Jenis-Jenis Batuan Penyusun Litosfer
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Litosfer bumi tersusun atas berbagai macam batuan. Batuan-batuan tersebut selalu mengalami siklus perubahan akibat panas dan tekanan bumi. Berdasarkan proses terbentuknya, batuan dikelompokkan menjadi tiga:
+                        </p>
+
+                        <!-- Batuan Accordion/Grid -->
+                        <div class="space-y-4">
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50">
+                                <h4 class="font-bold text-slate-800 text-base mb-1">A. Batuan Beku (Igneous Rock)</h4>
+                                <p class="text-sm text-slate-600">Terbentuk dari pembekuan magma atau lava yang mendingin. Contoh: <strong>Batu Obsidian, Basalt, Granit, dan Apung.</strong></p>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50">
+                                <h4 class="font-bold text-slate-800 text-base mb-1">B. Batuan Sedimen (Sedimentary Rock)</h4>
+                                <p class="text-sm text-slate-600">Terbentuk dari pengendapan material hasil kikisan batuan lain yang mengalami pemadatan (litifikasi) seiring waktu. Contoh: <strong>Batu Pasir, Batu Kapur (Gamping), dan Konglomerat.</strong></p>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50">
+                                <h4 class="font-bold text-slate-800 text-base mb-1">C. Batuan Metamorf / Malihan</h4>
+                                <p class="text-sm text-slate-600">Terbentuk dari perubahan batuan asal (beku/sedimen) akibat suhu ekstrem dan tekanan tinggi di dalam bumi. Contoh: <strong>Batu Marmer (dari kapur), Batu Sabak, dan Gneiss.</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: SIMULASI BUMI ================= -->
+        <section id="tab-simulasi" class="tab-content hidden">
+            <div class="bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-100 space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-800">Model Simulasi Keratan Lapisan Bumi</h3>
+                    <p class="text-sm text-slate-500">Klik pada salah satu lapisan di gambar bagian kiri untuk melihat informasi detail mengenai sifat fisik dan komponen penyusunnya di sebelah kanan.</p>
+                </div>
+
+                <!-- Interactive Simulator Component -->
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-10 pt-4">
+                    <!-- Interactive Earth Vector (Left) -->
+                    <div class="w-full lg:w-1/2 flex justify-center">
+                        <svg viewBox="0 0 400 400" class="w-full max-w-[340px]">
+                            <!-- Space Dark Field -->
+                            <rect width="400" height="400" rx="30" fill="#0f172a"/>
+                            <circle cx="200" cy="200" r="180" fill="#1e293b" />
+                            
+                            <!-- INTERACTIVE LAYERS -->
+                            <!-- Layer 1: Inti Dalam (Inner Core) -->
+                            <g class="cursor-pointer transition duration-300 hover:scale-105" onclick="selectSimLayer('inti-dalam')">
+                                <circle cx="200" cy="200" r="40" fill="#fef08a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="200" y="205" font-family="Poppins" font-size="10" font-weight="bold" fill="#78350f" text-anchor="middle">INTI DALAM</text>
+                            </g>
+                            
+                            <!-- Layer 2: Inti Luar (Outer Core) -->
+                            <g class="cursor-pointer transition duration-300 hover:opacity-90" onclick="selectSimLayer('inti-luar')">
+                                <path d="M 200,80 A 120,120 0 0,1 320,200 A 120,120 0 0,1 200,320 A 120,120 0 0,1 80,200 A 120,120 0 0,1 200,80 Z M 200,160 A 40,40 0 0,0 160,200 A 40,40 0 0,0 200,240 A 40,40 0 0,0 240,200 A 40,40 0 0,0 200,160 Z" fill="#f97316" fill-rule="evenodd" opacity="0.8"/>
+                                <text x="200" y="115" font-family="Poppins" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">INTI LUAR</text>
+                            </g>
+                            
+                            <!-- Layer 3: Mantel Bumi (Mantel) -->
+                            <g class="cursor-pointer transition duration-300 hover:opacity-90" onclick="selectSimLayer('mantel')">
+                                <path d="M 200,30 A 170,170 0 0,1 370,200 A 170,170 0 0,1 200,370 A 170,170 0 0,1 30,200 A 170,170 0 0,1 200,30 Z M 200,80 A 120,120 0 0,0 80,200 A 120,120 0 0,0 200,320 A 120,120 0 0,0 320,200 A 120,120 0 0,0 200,80 Z" fill="#ea580c" fill-rule="evenodd" opacity="0.6"/>
+                                <text x="200" y="55" font-family="Poppins" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">MANTEL BUMI</text>
+                            </g>
+                            
+                            <!-- Layer 4: Kerak Bumi (Crust) -->
+                            <g class="cursor-pointer transition duration-300 hover:opacity-90" onclick="selectSimLayer('kerak')">
+                                <path d="M 200,10 A 190,190 0 0,1 390,200 A 190,190 0 0,1 200,390 A 190,190 0 0,1 10,200 A 190,190 0 0,1 200,10 Z M 200,30 A 170,170 0 0,0 30,200 A 170,170 0 0,0 200,370 A 170,170 0 0,0 370,200 A 170,170 0 0,0 200,30 Z" fill="#22c55e" fill-rule="evenodd"/>
+                                <text x="200" y="24" font-family="Poppins" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">KERAK BUMI</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Simulator Info Card (Right) -->
+                    <div class="w-full lg:w-1/2 min-h-[300px]">
+                        <div id="sim-default-info" class="bg-slate-50 border border-slate-200 border-dashed rounded-xl p-8 flex flex-col justify-center items-center text-center h-full space-y-3">
+                            <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl animate-bounce">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-800">Silakan Pilih Lapisan</h4>
+                            <p class="text-sm text-slate-500 max-w-sm">Ketuk bagian bumi pada model diagram untuk mengaktifkan sensor pembaca komposisi geologi dan suhu.</p>
+                        </div>
+
+                        <!-- Info Card Container (Hidden initially, shown by JS) -->
+                        <div id="sim-detail-card" class="hidden bg-white border border-slate-200 rounded-xl p-6 shadow-md space-y-4 h-full">
+                            <div class="flex items-center gap-3">
+                                <span id="layer-icon-badge" class="p-3 rounded-xl text-white text-lg">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </span>
+                                <div>
+                                    <h4 id="layer-title" class="font-bold text-xl text-slate-800">Nama Lapisan</h4>
+                                    <span id="layer-status-badge" class="text-xs font-semibold px-2 py-0.5 rounded">Fisik</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Tech Specs Grid -->
+                            <div class="grid grid-cols-2 gap-4 border-y py-3 text-sm">
+                                <div>
+                                    <span class="text-slate-400 text-xs block">Ketebalan / Kedalaman:</span>
+                                    <strong id="layer-thick" class="text-slate-700">6,371 km</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 text-xs block">Estimasi Suhu:</span>
+                                    <strong id="layer-temp" class="text-slate-700">~15°C</strong>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-slate-400 text-xs block">Komponen Utama:</span>
+                                    <strong id="layer-elements" class="text-slate-700">Silikon, Magnesium, Nikel</strong>
+                                </div>
+                            </div>
+
+                            <p id="layer-description" class="text-sm text-slate-600 leading-relaxed">
+                                Deskripsi detail lapisan bumi akan muncul di sini secara otomatis.
+                            </p>
+
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded">
+                                <p class="text-xs text-blue-700 font-medium" id="layer-fun-fact">Fakta menarik tentang lapisan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: KUIS ================= -->
+        <section id="tab-kuis" class="tab-content hidden">
+            <!-- Start Screen -->
+            <div id="quiz-start-screen" class="bg-white rounded-2xl p-6 md:p-10 shadow-lg border border-slate-100 text-center max-w-xl mx-auto space-y-6">
+                <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-bold text-slate-800">Evaluasi Ilmu Bumi</h3>
+                    <p class="text-sm text-slate-500">Uji seberapa jauh pemahamanmu mengenai litosfer, lapisan bumi, dan dinamika alam geologi kita. Kuis terdiri atas 5 pertanyaan interaktif.</p>
+                </div>
+                <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-left space-y-2">
+                    <h4 class="font-bold text-xs text-indigo-800 uppercase tracking-wider">Aturan Main:</h4>
+                    <ul class="text-xs text-slate-600 space-y-1">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-500"></i> Tidak ada batasan waktu pengerjaan.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-500"></i> Pembahasan jawaban benar akan langsung ditampilkan.</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-500"></i> Skor minimal kelulusan adalah 80.</li>
+                    </ul>
+                </div>
+                <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition shadow">
+                    Mulai Sekarang
+                </button>
+            </div>
+
+            <!-- Quiz Play Screen (Initially Hidden) -->
+            <div id="quiz-play-screen" class="hidden bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-100 max-w-2xl mx-auto space-y-6">
+                <!-- Question Header -->
+                <div class="flex justify-between items-center border-b pb-4">
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1 rounded-full" id="quiz-progress">Pertanyaan 1 dari 5</span>
+                    <span class="text-xs font-bold text-indigo-600" id="quiz-score-indicator">Skor: 0</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div id="quiz-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <h4 id="quiz-question-text" class="text-lg font-bold text-slate-800">Soal akan dimuat disini?</h4>
+
+                <!-- Options -->
+                <div class="space-y-3" id="quiz-options-container">
+                    <!-- Dynamic Buttons will be generated by JS -->
+                </div>
+
+                <!-- Next & Explanation Box -->
+                <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span id="feedback-icon" class="text-lg"></span>
+                        <h5 class="font-bold text-sm" id="feedback-title">Benar!</h5>
+                    </div>
+                    <p class="text-xs" id="feedback-text">Penjelasan jawaban.</p>
+                </div>
+
+                <!-- Action Button -->
+                <div class="flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuestion()" disabled class="bg-slate-300 text-slate-500 font-bold py-2 px-5 rounded-lg transition flex items-center gap-2 cursor-not-allowed">
+                        Berikutnya <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Screen (Initially Hidden) -->
+            <div id="quiz-result-screen" class="hidden bg-white rounded-2xl p-6 md:p-10 shadow-lg border border-slate-100 text-center max-w-xl mx-auto space-y-6">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center text-5xl mx-auto" id="result-badge">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-bold text-slate-800" id="result-heading">Selamat, Kamu Hebat!</h3>
+                    <p class="text-slate-500 text-sm" id="result-subheading">Kamu telah menyelesaikan seluruh pertanyaan evaluasi.</p>
+                </div>
+                
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 flex justify-around">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Skor Kamu</span>
+                        <strong class="text-3xl font-extrabold text-slate-800" id="result-score">0</strong>
+                    </div>
+                    <div class="border-l border-slate-200"></div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Kriteria Kelulusan</span>
+                        <strong class="text-3xl font-extrabold text-indigo-600">80</strong>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="restartQuiz()" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold py-3 px-4 rounded-xl transition">
+                        Ulangi Kuis
+                    </button>
+                    <button onclick="switchTab('beranda')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl transition shadow">
+                        Kembali Beranda
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-6 border-t border-slate-700 mt-10">
+        <div class="container mx-auto px-4 space-y-2">
+            <p class="text-sm">GeoSains Junior • Media Pembelajaran Ilmu Bumi IPS Kelas 7</p>
+            <p class="text-xs text-slate-500">&copy; 2026. Dikembangkan untuk efisiensi belajar interaktif.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // ------------------ TAB NAVIGATION SYSTEM ------------------
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            // Show active tab
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('block');
+            }
+
+            // Update Navigation Button States
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-700', 'text-white', 'shadow-md');
+                btn.classList.add('text-emerald-100', 'hover:bg-emerald-700/50');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-700/50');
+                activeBtn.classList.add('bg-emerald-700', 'text-white', 'shadow-md');
+            }
+        }
+
+        // ------------------ MATERI TAB SUB-SYSTEM ------------------
+        function showMateri(materiId) {
+            // Hide all sub-sections
+            document.querySelectorAll('.materi-section').forEach(sect => {
+                sect.classList.add('hidden');
+                sect.classList.remove('block');
+            });
+            // Show active sub-section
+            document.getElementById('materi-content-' + materiId).classList.remove('hidden');
+            document.getElementById('materi-content-' + materiId).classList.add('block');
+
+            // Update sub-tab buttons style
+            document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-500', 'text-emerald-800', 'shadow');
+                btn.classList.add('border-slate-200', 'text-slate-700', 'hover:bg-slate-100');
+            });
+            const activeSubBtn = document.getElementById('materi-btn-' + materiId);
+            activeSubBtn.classList.remove('border-slate-200', 'text-slate-700', 'hover:bg-slate-100');
+            activeSubBtn.classList.add('border-emerald-500', 'text-emerald-800', 'shadow');
+        }
+
+        // ------------------ EARTH SIMULATION SYSTEM ------------------
+        const layerData = {
+            'inti-dalam': {
+                title: "Inti Dalam Bumi",
+                type: "Padat",
+                badgeClass: "bg-yellow-100 text-yellow-800",
+                iconClass: "bg-yellow-500",
+                thickness: "Radius sekitar 1.220 km",
+                temp: "~5.400°C",
+                elements: "Besi (Fe) dan Nikel (Ni) Murni",
+                desc: "Inti dalam adalah lapisan terdalam bumi. Meskipun suhunya sangat tinggi (bahkan melebihi permukaan matahari), tekanan gravitasi ekstrem membuat materi di sini membeku dan mengkristal dalam kondisi padat sempurna.",
+                funFact: "Tekanan di inti dalam setara dengan 3,6 juta kali atmosfer laut terdalam!"
+            },
+            'inti-luar': {
+                title: "Inti Luar Bumi",
+                type: "Cair",
+                badgeClass: "bg-orange-100 text-orange-800",
+                iconClass: "bg-orange-500",
+                thickness: "Ketebalan ~2.200 km",
+                temp: "3.700°C hingga 4.300°C",
+                elements: "Besi Cair, Nikel Cair, Silikon, dan Oksigen",
+                desc: "Merupakan fluida logam cair yang terus bergolak lambat. Pergerakan zat cair konduktif ini berfungsi sebagai dinamo generator elektromagnetik bumi kita.",
+                funFact: "Perputaran cairan besi di Inti Luar inilah yang melahirkan Medan Magnet Bumi untuk menangkal radiasi kosmik matahari."
+            },
+            'mantel': {
+                title: "Selubung / Mantel Bumi",
+                type: "Semi-Liquid / Kental",
+                badgeClass: "bg-red-100 text-red-800",
+                iconClass: "bg-red-500",
+                thickness: "Ketebalan ~2.900 km",
+                temp: "1.000°C hingga 3.000°C",
+                elements: "Magnesium, Besi, Silikat, Oksigen",
+                desc: "Terbagi atas Astenosfer (kental elastis tempat terjadinya arus konveksi magma) dan Litosfer bawah. Aliran panas di mantel bumi merupakan roda penggerak lempeng tektonik.",
+                funFact: "Lapisan ini menempati porsi paling besar, yakni sekitar 84% dari seluruh volume planet bumi!"
+            },
+            'kerak': {
+                title: "Kerak Bumi (Crust)",
+                type: "Padat & Keras",
+                badgeClass: "bg-green-100 text-green-800",
+                iconClass: "bg-green-500",
+                thickness: "5 - 70 km",
+                temp: "Suhu atmosfer normal hingga ~800°C",
+                elements: "Silika, Alumunium, Magnesium, Oksigen",
+                desc: "Cangkang tipis batuan tempat kita hidup. Memiliki 2 jenis lempeng: Lempeng Samudra (basalt padat) dan Lempeng Benua (granit ringan). Merupakan bagian paling atas dari sistem Litosfer.",
+                funFact: "Kerak bumi hanyalah 1% dari tebal bumi total. Ibarat membandingkan kulit apel yang sangat tipis dengan daging buahnya!"
+            }
+        };
+
+        function selectSimLayer(layerKey) {
+            const data = layerData[layerKey];
+            if (!data) return;
+
+            // Hide Default State
+            document.getElementById('sim-default-info').classList.add('hidden');
+            
+            // Show & Populate Detail Card
+            const card = document.getElementById('sim-detail-card');
+            card.classList.remove('hidden');
+
+            document.getElementById('layer-title').innerText = data.title;
+            
+            const badge = document.getElementById('layer-status-badge');
+            badge.innerText = "Kondisi Fisik: " + data.type;
+            badge.className = `text-xs font-semibold px-2 py-0.5 rounded ${data.badgeClass}`;
+
+            const iconBadge = document.getElementById('layer-icon-badge');
+            iconBadge.className = `p-3 rounded-xl text-white text-lg ${data.iconClass}`;
+
+            document.getElementById('layer-thick').innerText = data.thickness;
+            document.getElementById('layer-temp').innerText = data.temp;
+            document.getElementById('layer-elements').innerText = data.elements;
+            document.getElementById('layer-description').innerText = data.desc;
+            document.getElementById('layer-fun-fact').innerHTML = `💡 <strong>Fakta Unik:</strong> ${data.funFact}`;
+        }
+
+        // ------------------ KUIS / QUIZ EVALUASI SYSTEM ------------------
+        const quizQuestions = [
+            {
+                question: "Lapisan bumi yang bersifat cair dan bertanggung jawab menghasilkan medan magnet bumi adalah...",
+                options: [
+                    { text: "Kerak Bumi", correct: false },
+                    { text: "Mantel Bumi", correct: false },
+                    { text: "Inti Luar", correct: true },
+                    { text: "Inti Dalam", correct: false }
+                ],
+                explanation: "Sirkulasi besi dan nikel cair yang bersifat konduktif secara termal di lapisan Inti Luar (Outer Core) menciptakan fenomena dinamo magnet bumi."
+            },
+            {
+                question: "Aktivitas vulkanisme dan pembentukan pegunungan lipatan di Indonesia dipicu oleh tenaga pembentuk muka bumi yang disebut...",
+                options: [
+                    { text: "Tenaga Endogen", correct: true },
+                    { text: "Tenaga Eksogen", correct: false },
+                    { text: "Pelapukan Organik", correct: false },
+                    { text: "Sedimentasi Fluvial", correct: false }
+                ],
+                explanation: "Tenaga Endogen adalah tenaga pembuat relief baru yang berasal dari dalam perut bumi, meliputi Tektonisme, Vulkanisme, dan Seisme."
+            },
+            {
+                question: "Batu obsidian dan batu granit merupakan bagian dari batuan keras yang terbentuk akibat proses pembekuan magma. Keduanya masuk ke dalam kelompok...",
+                options: [
+                    { text: "Batuan Sedimen", correct: false },
+                    { text: "Batuan Malihan", correct: false },
+                    { text: "Batuan Metamorf", correct: false },
+                    { text: "Batuan Beku", correct: true }
+                ],
+                explanation: "Batuan beku terbentuk dari pembekuan magma/lava yang mendingin secara perlahan di bawah tanah (granit) atau cepat di permukaan (obsidian)."
+            },
+            {
+                question: "Pengikisan tanah atau batuan yang disebabkan oleh air mengalir, tiupan angin kencang, atau pergeseran salju/gletser disebut...",
+                options: [
+                    { text: "Pelapukan", correct: false },
+                    { text: "Erosi", correct: true },
+                    { text: "Sedimentasi", correct: false },
+                    { text: "Tektonik", correct: false }
+                ],
+                explanation: "Erosi merupakan proses terkikis atau berpindahnya partikel-partikel tanah dan batuan dari suatu tempat ke tempat lain akibat media air, angin, maupun es."
+            },
+            {
+                question: "Batuan gamping (kapur) yang mendapatkan paparan suhu yang amat tinggi dan tekanan besar di dalam bumi akan mengkristal menjadi batu...",
+                options: [
+                    { text: "Marmer", correct: true },
+                    { text: "Sabak", correct: false },
+                    { text: "Konglomerat", correct: false },
+                    { text: "Basalt", correct: false }
+                ],
+                explanation: "Batu marmer adalah batuan metamorf (malihan) yang terbentuk dari metamorfosis batuan sedimen gamping akibat kombinasi panas bumi ekstrem."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answerSelected = false;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answerSelected = false;
+            
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            
+            const playScreen = document.getElementById('quiz-play-screen');
+            playScreen.classList.remove('hidden');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answerSelected = false;
+            const q = quizQuestions[currentQuestionIndex];
+            
+            // Progress Update
+            document.getElementById('quiz-progress').innerText = `Pertanyaan ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-score-indicator').innerText = `Skor: ${score}`;
+            
+            const progressPercent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Reset UI
+            document.getElementById('quiz-question-text').innerText = q.question;
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-slate-300 text-slate-500 font-bold py-2 px-5 rounded-lg transition flex items-center gap-2 cursor-not-allowed";
+
+            // Render Options
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 border-2 border-slate-200 rounded-xl hover:border-indigo-400 hover:bg-slate-50/50 transition font-medium text-slate-700 flex items-center justify-between";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-regular fa-circle text-slate-300 text-lg"></i>
+                `;
+                btn.onclick = () => selectOption(btn, opt, idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedBtn, option, optIndex) {
+            if (answerSelected) return; // Prevent double selecting
+            answerSelected = true;
+
+            const q = quizQuestions[currentQuestionIndex];
+            const optionBtns = document.querySelectorAll('.option-btn');
+            
+            // Check correctness
+            if (option.correct) {
+                score += 20; // 5 questions, max score 100
+                selectedBtn.className = "option-btn w-full text-left p-4 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-xl transition font-medium flex items-center justify-between";
+                selectedBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+                showFeedback(true, q.explanation);
+            } else {
+                selectedBtn.className = "option-btn w-full text-left p-4 border-2 border-rose-500 bg-rose-50 text-rose-800 rounded-xl transition font-medium flex items-center justify-between";
+                selectedBtn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600 text-lg";
+                
+                // Highlight correct one
+                optionBtns.forEach((btn, idx) => {
+                    if (q.options[idx].correct) {
+                        btn.className = "option-btn w-full text-left p-4 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-xl transition font-medium flex items-center justify-between";
+                        btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+                    }
+                });
+                showFeedback(false, q.explanation);
+            }
+
+            // Disable all options
+            optionBtns.forEach(btn => {
+                btn.disabled = true;
+                if(btn !== selectedBtn && !btn.className.includes('border-emerald-500')) {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-lg transition flex items-center gap-2 cursor-pointer";
+            document.getElementById('quiz-score-indicator').innerText = `Skor: ${score}`;
+        }
+
+        function showFeedback(isCorrect, text) {
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const desc = document.getElementById('feedback-text');
+
+            fbBox.classList.remove('hidden');
+            desc.innerText = text;
+
+            if (isCorrect) {
+                fbBox.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 space-y-1";
+                icon.innerHTML = "<i class='fa-solid fa-face-smile'></i>";
+                title.innerText = "Jawaban Kamu Benar!";
+            } else {
+                fbBox.className = "p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 space-y-1";
+                icon.innerHTML = "<i class='fa-solid fa-face-meh'></i>";
+                title.innerText = "Jawaban Kurang Tepat";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            
+            const resultScreen = document.getElementById('quiz-result-screen');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('result-score').innerText = score;
+
+            const badge = document.getElementById('result-badge');
+            const heading = document.getElementById('result-heading');
+            const sub = document.getElementById('result-subheading');
+
+            if (score >= 80) {
+                badge.className = "w-24 h-24 rounded-full flex items-center justify-center text-5xl mx-auto bg-emerald-100 text-emerald-600";
+                badge.innerHTML = "<i class='fa-solid fa-trophy'></i>";
+                heading.innerText = "Luar Biasa, Kamu Lulus!";
+                sub.innerText = "Pemahamanmu tentang struktur geologi bumi sangat luar biasa!";
+            } else {
+                badge.className = "w-24 h-24 rounded-full flex items-center justify-center text-5xl mx-auto bg-amber-100 text-amber-600";
+                badge.innerHTML = "<i class='fa-solid fa-rotate-left'></i>";
+                heading.innerText = "Belum Lulus Evaluasi";
+                sub.innerText = "Ayo baca lagi materinya dan coba uji kembali pemahamanmu.";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
